@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Moamenna Mohamed - Junior Data Engineer | ETL Pipelines | Data Warehouses | Cloud Solutions">
+    <meta name="keywords" content="Data Engineer, ETL, Python, SQL, Airflow, Cloud">
+    <title>Moamenna Mohamed | Data Engineer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                        <path d="M3 5v14a9 3 0 0 0 18 0V5"></path>
+                        <path d="M3 12a9 3 0 0 0 18 0"></path>
+                    </svg>
+                    <span class="logo-text">Moamenna</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+        <div class="hero-content">
+            <div class="profile-image-container">
+                <img src="profile.png" alt="Moamenna Mohamed" class="profile-image">
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>Available for Projects</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Data Engineer</span>
+                <span class="title-highlight" id="typingText">Building scalable data pipelines</span>
+            </h1>
+            <p class="hero-subtitle">
+                Junior Data Engineer with a biotechnology background, specializing in ETL development,
+                data pipeline optimization, and transforming raw data into actionable insights.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+            <div class="kpi-container">
+                <div class="kpi-item">
+                    <div class="kpi-value">5+</div>
+                    <div class="kpi-label">Projects Completed</div>
+                </div>
+                <div class="kpi-item">
+                    <div class="kpi-value">3+</div>
+                    <div class="kpi-label">Years Experience</div>
+                </div>
+                <div class="kpi-item">
+                    <div class="kpi-value">10M+</div>
+                    <div class="kpi-label">Records Processed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">// ABOUT ME</span>
+                <h2>From Biology to <span class="gradient-text">Data Engineering</span></h2>
+                <p>My journey from biotechnology to data engineering has given me a unique perspective on solving
+                    complex problems through automation, analytics, and scalable systems.</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>Scientific Foundation</h3>
+                    <p>With a background in biotechnology, I bring analytical rigor and scientific methodology to every
+                        data challenge. My experience in lab environments taught me the importance of precision,
+                        reproducibility, and systematic problem-solving.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Data Passion</h3>
+                    <p>What started as automating repetitive lab tasks evolved into a deep passion for data engineering.
+                        Today, I architect end-to-end data pipelines, design warehouses, and build analytics solutions
+                        that transform how organizations leverage their data.</p>
+                </div>
+            </div>
+
+            <style>
+                :root {
+                    --bg-dark: #05426b00;
+                    /* Darker background for more depth */
+                    --card-bg: #0d1f3a;
+                    --cyan-glow: rgba(0, 153, 255, 0.4);
+                    --cyan-solid: #00d4ff;
+                    --text-secondary: #a0b1c1;
+                }
+
+                .timeline-container {
+                    position: relative;
+                    max-width: 800px;
+                    margin: 50px auto;
+                    padding: 40px 20px;
+                    background-color: var(--bg-dark);
+                }
+
+                /* Central Pipeline Line - No dots */
+                .timeline-container::before {
+                    content: '';
+                    position: absolute;
+                    left: 50%;
+                    top: 0;
+                    width: 1px;
+                    height: 100%;
+                    background: linear-gradient(to bottom,
+                            transparent,
+                            rgba(0, 212, 255, 0.15) 15%,
+                            rgba(0, 212, 255, 0.15) 85%,
+                            transparent);
+                    transform: translateX(-50%);
+                }
+
+                .timeline-item {
+                    position: relative;
+                    display: flex;
+                    justify-content: center;
+                    margin-bottom: 70px;
+                    animation: subtleFloat 6s ease-in-out infinite;
+                }
+
+                .timeline-item:nth-child(even) {
+                    animation-delay: 2s;
+                }
+
+                .timeline-content {
+                    position: relative;
+                    background: var(--card-bg);
+                    width: 440px;
+                    padding: 30px;
+                    border-radius: 12px;
+                    z-index: 2;
+                    /* Thin Glow Frame (Matching image_4949ba.png) */
+                    border: 1px solid var(--cyan-glow);
+                    box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+                    transition: all 0.3s ease;
+                }
+
+                .timeline-content:hover {
+                    border-color: var(--cyan-solid);
+                    box-shadow: 0 0 35px rgba(0, 212, 255, 0.2);
+                    transform: scale(1.01);
+                }
+
+                .timeline-year {
+                    display: block;
+                    color: var(--cyan-solid);
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                    margin-bottom: 8px;
+                    letter-spacing: 1.5px;
+                }
+
+                .timeline-content h4 {
+                    margin: 0 0 12px 0;
+                    color: #ffffff;
+                    font-size: 1.3rem;
+                    font-weight: 600;
+                }
+
+                .timeline-content p {
+                    margin: 0;
+                    color: var(--text-secondary);
+                    font-size: 0.95rem;
+                    line-height: 1.6;
+                }
+
+                @keyframes subtleFloat {
+
+                    0%,
+                    100% {
+                        transform: translateY(0);
+                    }
+
+                    50% {
+                        transform: translateY(-10px);
+                    }
+                }
+            </style>
+
+            <div class="timeline-container">
+                <!-- Milestone 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2021</span>
+                        <h4>Biotechnology Graduate</h4>
+                        <p>Cairo University - Bachelor of Science with honors (GPA: 3.6/4)</p>
+                    </div>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2024</span>
+                        <h4>Data Engineering Focus</h4>
+                        <p>Transitioned to data engineering with expertise in ETL pipelines and SQL</p>
+                    </div>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-year">2026</span>
+                        <h4>Data Engineering Nano Degree</h4>
+                        <p>Digilians - Advanced ETL development, data modeling, and cloud solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">// SKILLS & EXPERTISE</span>
+                <h2>Technical <span class="gradient-text">Arsenal</span></h2>
+                <p>A comprehensive toolkit for building robust and scalable data solutions.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Programming & Data Tools</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span>Python</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>SQL</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>R</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Data Engineering Concepts</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span>ETL Pipelines</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Data Modeling</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Data Workflows</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Tools & Platforms</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span>Apache Airflow</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>SSIS & SQL Server</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Docker & Kubernetes</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Big Data & Cloud</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span>PySpark & Hadoop</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Kafka & Streaming</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span>Cloud Platforms</span>
+                            <div class="skill-bar">
+                                <div class="skill-fill" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-section">
+                <h3>Additional Tools Proficiency</h3>
+                <div class="tools-grid">
+                    <span class="tool-badge">BeautifulSoup</span>
+                    <span class="tool-badge">Selenium</span>
+                    <span class="tool-badge">Pandas</span>
+                    <span class="tool-badge">Git</span>
+                    <span class="tool-badge">Linux</span>
+                    <span class="tool-badge">Microsoft Office</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">// FEATURED PROJECTS</span>
+                <h2>Data Engineering <span class="gradient-text">Portfolio</span></h2>
+                <p>Real-world projects showcasing ETL pipelines, data warehouses, cloud architectures, and analytics
+                    solutions.</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>ETL Pipeline Development with SSIS</h3>
+                    </div>
+                    <p class="project-description">Built ETL workflows using SSIS to extract, transform, and load data
+                        into SQL Server. Automated data cleaning, transformation, and migration processes.</p>
+                    <div class="project-tags">
+                        <span class="tag">SSIS</span>
+                        <span class="tag">SQL Server</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">100%</div>
+                            <div class="metric-label">Data Quality</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">50%</div>
+                            <div class="metric-label">Time Saved</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Real-Time Data Pipeline</h3>
+                    </div>
+                    <p class="project-description">Developed a real-time streaming pipeline for transaction data
+                        processing. Processed and stored big data using Spark and Hive with Airflow automation.</p>
+                    <div class="project-tags">
+                        <span class="tag">Kafka</span>
+                        <span class="tag">PySpark</span>
+                        <span class="tag">Airflow</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">10M+</div>
+                            <div class="metric-label">Records/Day</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">&lt;5s</div>
+                            <div class="metric-label">Latency</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Big Data Processing Project</h3>
+                    </div>
+                    <p class="project-description">Processed large datasets using distributed computing technologies.
+                        Created analytical tables and optimized Spark transformations for performance.</p>
+                    <div class="project-tags">
+                        <span class="tag">Hadoop</span>
+                        <span class="tag">PySpark</span>
+                        <span class="tag">Hive</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">50TB</div>
+                            <div class="metric-label">Data Processed</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">40%</div>
+                            <div class="metric-label">Cost Reduction</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Web Scraping & Data Collection</h3>
+                    </div>
+                    <p class="project-description">Built automated scraping pipelines for collecting and cleaning web
+                        data. Exported structured datasets for analysis and reporting.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">BeautifulSoup</span>
+                        <span class="tag">Selenium</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">1M+</div>
+                            <div class="metric-label">Records Scraped</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">99%</div>
+                            <div class="metric-label">Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Data Analysis & Cleaning</h3>
+                    </div>
+                    <p class="project-description">Cleaned, transformed, and analyzed datasets using Python and SQL.
+                        Generated insights and reports from raw data for business intelligence.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">5M+</div>
+                            <div class="metric-label">Rows Cleaned</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">20+</div>
+                            <div class="metric-label">Reports</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Airflow & Docker Environment Setup</h3>
+                    </div>
+                    <p class="project-description">Configured containerized Airflow environments for workflow
+                        orchestration. Managed DAG deployment and pipeline automation with Docker.</p>
+                    <div class="project-tags">
+                        <span class="tag">Docker</span>
+                        <span class="tag">Apache Airflow</span>
+                        <span class="tag">Astro CLI</span>
+                    </div>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">100+</div>
+                            <div class="metric-label">DAGs</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">99.9%</div>
+                            <div class="metric-label">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">// GET IN TOUCH</span>
+                <h2>Let's Work <span class="gradient-text">Together</span></h2>
+                <p>I'm always interested in hearing about new projects and opportunities.</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <a href="mailto:moamennamohamed@gmail.com" class="contact-value">moamennamohamed@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Location</span>
+                        <p class="contact-value">Cairo, Egypt</p>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">LinkedIn</span>
+                        <a href="https://www.linkedin.com/in/moamenna-mohammed" target="_blank"
+                            class="contact-value">linkedin.com/in/moamenna-mohammed</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">GitHub</span>
+                        <a href="https://github.com" target="_blank" class="contact-value">github.com/moamenna</a>
+                    </div>
+                </div>
+
+                <form class="contact-form-container" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Your Message" rows="7" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="submitBtn">Send Message</button>
+                    <div id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Moamenna Mohamed</h4>
+                    <p>Junior Data Engineer specializing in ETL pipelines, data warehouses, and cloud solutions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/in/moamenna-mohammed" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                        <li><a href="mailto:moamennamohamed@gmail.com">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Moamenna Mohamed. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
